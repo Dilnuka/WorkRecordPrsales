@@ -21,7 +21,7 @@ export default function Insights() {
           label="Risks"
           body={
             scope === 'weekly'
-              ? `No projected sizing this week. EDL holds a 1,400 Mn bid (budget 2,000 Mn) due 9 Nov. Meteorology tender due 18 Nov. ${s.pending.length} deals still open.`
+              ? `Only EDL reported this week, with budget / projected / bid / status all NI. Submission target 19 Nov. Sales follow-ups on DWS proposals and readiness scores still pending.`
               : `${s.stale.length} stale deals need reconfirmation. Concentration risk on large CICS opportunities (EDL / NSBM).`
           }
         />
@@ -41,10 +41,10 @@ export default function Insights() {
       <Card className="p-4">
         <h3 className="text-[13px] font-semibold text-slate-900">Recommended actions</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-[13px] text-slate-600">
-          <li>Track EDL rooftop solar bid (1,400 Mn against 2,000 Mn budget) through 9 Nov submission.</li>
-          <li>Progress Department of Meteorology NAC / monitoring tender (budget 250 Mn) toward 18 Nov.</li>
-          <li>Record Won / Lost and opening price for Ceylon Steel Cisco switch submission.</li>
-          <li>Capture projected sizing where still NI so pipeline totals are not blank.</li>
+          <li>Confirm EDL stage, bid, and projected value ahead of the 19 Nov submission date.</li>
+          <li>Close the pending sales follow-up on DWS proposal breakdown, salesperson status, and readiness scores.</li>
+          <li>Record Won / Lost on earlier submitted bids still missing outcomes.</li>
+          <li>Reconfirm Meteorology (due 18 Nov) and other overall-record deals not listed this week.</li>
         </ol>
       </Card>
     </div>

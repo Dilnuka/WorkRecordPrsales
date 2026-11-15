@@ -33,20 +33,30 @@ export interface Opportunity {
   flag?: string
 }
 
-export const REPORT_DATE = new Date('2026-11-08')
-export const WEEKLY_COVERAGE = '02 Nov – 08 Nov 2026'
-export const OVERALL_COVERAGE = '16 Aug – 08 Nov 2026'
+export const REPORT_DATE = new Date('2026-11-15')
+export const WEEKLY_COVERAGE = '09 Nov – 15 Nov 2026'
+export const OVERALL_COVERAGE = '16 Aug – 15 Nov 2026'
 
-/** Latest weekly mail only (02 Nov – 08 Nov 2026) */
+/** Latest weekly mail only (09 Nov – 15 Nov 2026) */
 export const WEEKLY_OPPORTUNITIES: Opportunity[] = [
   {
-    id: 'OP-064', team: 'CICS', customer: 'EDL',
+    id: 'OP-065', team: 'CICS', customer: 'EDL',
     project: 'Proposed Rooftop Solar Aggregation & Virtual Net Metering Project',
     owner: 'Anuththara Wijebandara', sales: 'Umesh Peiris', presalesEngineer: 'Sudeepa Premarathne',
-    budget: 2000, projected: null, bid: 1400, submissionDate: '2026-11-09', status: 'Ongoing',
-    outcome: null, lowestBid: null, lastReported: '2026-11-08',
-    workDone: 'Complete pre-sales scope.',
+    budget: null, projected: null, bid: null, submissionDate: '2026-11-19', status: 'Ongoing',
+    outcome: null, lowestBid: null, lastReported: '2026-11-15',
+    workDone: 'Complete pre-sales works.',
+    flag: 'Status reported as NI in weekly mail — shown as Ongoing pending sales confirmation',
   },
+]
+
+/**
+ * Prior opportunities still relevant overall.
+ * Superseded: OP-064→065 (EDL), OP-060→064 (EDL), OP-053→062 (Ceylon Steel), OP-043→060 (EDL),
+ * OP-045→050 (Peradeniya), OP-041→051 (Liberty), OP-035→052 (NSBM), OP-034→049 (NSBM Healthcare),
+ * OP-033→055 (Nurse Call), OP-027→056 (Ceylon Steel SG350), OP-018→057 (RIL).
+ */
+const HISTORICAL_OPPORTUNITIES: Opportunity[] = [
   {
     id: 'OP-063', team: 'CICS', customer: 'Department of Meteorology',
     project: 'Procurement of supply, installation, testing, commissioning, and maintenance of upgraded network security, network access control and network monitoring',
@@ -62,15 +72,6 @@ export const WEEKLY_OPPORTUNITIES: Opportunity[] = [
     outcome: null, lowestBid: null, lastReported: '2026-11-08',
     workDone: 'Find a replacement model and get price for Cisco Switches — 04 Nos.',
   },
-]
-
-/**
- * Prior opportunities still relevant overall.
- * Superseded: OP-060→064 (EDL), OP-053→062 (Ceylon Steel), OP-043→060 (EDL), OP-045→050 (Peradeniya),
- * OP-041→051 (Liberty), OP-035→052 (NSBM), OP-034→049 (NSBM Healthcare), OP-033→055 (Nurse Call),
- * OP-027→056 (Ceylon Steel SG350), OP-018→057 (RIL).
- */
-const HISTORICAL_OPPORTUNITIES: Opportunity[] = [
   {
     id: 'OP-061', team: 'DWS', customer: 'SLT',
     project: 'SLTS/TB/PEOTV/2026/024 — Procurement of Equipment for IPTV BCP Operations Setup',
@@ -297,6 +298,7 @@ export const PIPELINE_TREND = [
   { week: '19–25 Oct', value: 2300, reported: true },
   { week: '26 Oct–1 Nov', value: 1500.28, reported: true },
   { week: '2–8 Nov', value: 0, reported: true },
+  { week: '9–15 Nov', value: 0, reported: true },
 ]
 
 export function opportunitiesFor(scope: DataScope): Opportunity[] {
