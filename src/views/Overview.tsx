@@ -8,7 +8,7 @@ import {
   StatusMixChart,
   TeamSplitChart,
 } from '../components/charts'
-import { bestValue, fmtMn, isStale, type Opportunity } from '../data/opportunities'
+import { fmtBest, fmtMn, isStale, type Opportunity } from '../data/opportunities'
 import { useDataScope } from '../data/DataScopeContext'
 
 export default function Overview({ onOpenPipeline }: { onOpenPipeline: () => void }) {
@@ -23,7 +23,11 @@ export default function Overview({ onOpenPipeline }: { onOpenPipeline: () => voi
         <Metric
           label="Submitted"
           value={String(s.submitted.length)}
-          hint={`${fmtMn(s.submittedValue)} Mn bids · ${s.completed.length} completed`}
+          hint={
+            s.submittedValueUsd
+              ? `${fmtMn(s.submittedValue)} Mn LKR · $${fmtMn(s.submittedValueUsd)} Mn USD · ${s.completed.length} completed`
+              : `${fmtMn(s.submittedValue)} Mn bids · ${s.completed.length} completed`
+          }
           accent="text-emerald-700"
         />
         <Metric
@@ -105,7 +109,7 @@ function MiniLane({ title, color, items }: { title: string; color: string; items
             <div className="min-w-0 flex-1">
               <p className="truncate text-[12px] font-medium text-slate-800">{o.customer}</p>
               <p className="truncate text-[11px] text-slate-500">
-                {bestValue(o) != null ? `${fmtMn(bestValue(o))} Mn` : 'NI'}
+                {fmtBest(o)}
                 {isStale(o) ? ' · stale' : ''}
               </p>
             </div>

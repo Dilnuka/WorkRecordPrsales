@@ -5,6 +5,9 @@ import { useDataScope } from '../data/DataScopeContext'
 
 export default function Insights() {
   const { stats: s, scope } = useDataScope()
+  const bidsLine = s.submittedValueUsd
+    ? `LKR bids ${fmtMn(s.submittedValue)} Mn · USD bids $${fmtMn(s.submittedValueUsd)} Mn`
+    : `Bids dispatched ${fmtMn(s.submittedValue)} Mn`
 
   return (
     <div className="mx-auto max-w-[1120px] space-y-5">
@@ -13,15 +16,15 @@ export default function Insights() {
           label="Summary"
           body={
             scope === 'weekly'
-              ? `This week: projected pipeline ${fmtMn(s.projectedPipeline)} Mn across ${s.total} opportunities. Bids dispatched ${fmtMn(s.submittedValue)} Mn. ${s.submitted.length} submitted.`
-              : `Overall record: ${s.total} opportunities · projected ${fmtMn(s.projectedPipeline)} Mn · bids ${fmtMn(s.submittedValue)} Mn · ${s.pending.length} still pending.`
+              ? `This week: projected pipeline ${fmtMn(s.projectedPipeline)} Mn across ${s.total} opportunities. ${bidsLine}. ${s.submitted.length} submitted.`
+              : `Overall record: ${s.total} opportunities · projected ${fmtMn(s.projectedPipeline)} Mn · ${bidsLine} · ${s.pending.length} still pending.`
           }
         />
         <SummaryTile
           label="Risks"
           body={
             scope === 'weekly'
-              ? `Only EDL reported this week, with budget / projected / bid / status all NI. Submission target 19 Nov. Sales follow-ups on DWS proposals and readiness scores still pending.`
+              ? `No LKR projected sizing this week. EDL submitted at $3.8 Mn USD (19 Nov). Meteorology due 4 Dec (budget 250 Mn). ${s.pending.length} deals still open.`
               : `${s.stale.length} stale deals need reconfirmation. Concentration risk on large CICS opportunities (EDL / NSBM).`
           }
         />
@@ -41,10 +44,10 @@ export default function Insights() {
       <Card className="p-4">
         <h3 className="text-[13px] font-semibold text-slate-900">Recommended actions</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-[13px] text-slate-600">
-          <li>Confirm EDL stage, bid, and projected value ahead of the 19 Nov submission date.</li>
-          <li>Close the pending sales follow-up on DWS proposal breakdown, salesperson status, and readiness scores.</li>
-          <li>Record Won / Lost on earlier submitted bids still missing outcomes.</li>
-          <li>Reconfirm Meteorology (due 18 Nov) and other overall-record deals not listed this week.</li>
+          <li>Record Won / Lost for EDL ($3.8 Mn USD) and the NSBM Healthcare / Nurse Call submissions.</li>
+          <li>Progress Department of Meteorology NAC / monitoring tender (budget 250 Mn) toward 4 Dec.</li>
+          <li>Confirm MiniMinds Port City scope, sizing, and stage (all NI this week).</li>
+          <li>Follow up NDB Wealth Fortinet VM quotation (submitted 20 Nov) for bid value.</li>
         </ol>
       </Card>
     </div>

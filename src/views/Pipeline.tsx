@@ -4,7 +4,7 @@ import {
   Avatar, Card, EmptyState, FieldInput, FieldSelect, NiBadge, SegmentButton, StaleBadge, StatusBadge,
 } from '../components/ui'
 import type { Opportunity, Status, Team } from '../data/opportunities'
-import { bestValue, fmtMn, isStale } from '../data/opportunities'
+import { fmtBest, fmtBid, fmtMn, isStale } from '../data/opportunities'
 import { useDataScope } from '../data/DataScopeContext'
 
 type ViewMode = 'table' | 'board'
@@ -159,7 +159,9 @@ function FragmentRow({ o, showTeam }: { o: Opportunity; showTeam: boolean }) {
         </td>
         <td className="px-3 py-2.5 text-[12.5px] text-[#5c6370]">{o.sales ?? <NiBadge />}</td>
         <Money v={o.projected} />
-        <Money v={o.bid} />
+        <td className="px-3 py-2.5 text-right text-[12.5px] font-medium tabular-nums text-[#0f1115]">
+          {fmtBid(o) ?? <NiBadge />}
+        </td>
         <td className="px-3 py-2.5 text-[12px] tabular-nums text-[#5c6370]">{o.submissionDate ?? <NiBadge />}</td>
         <td className="px-3 py-2.5">
           <div className="flex flex-wrap gap-1">
@@ -222,7 +224,7 @@ function BoardView({ rows }: { rows: Opportunity[] }) {
                       <span className="text-[11px] text-[#8a8f98]">{o.owner.split(' ')[0]}</span>
                     </span>
                     <span className="text-[12px] font-semibold tabular-nums text-[#0f1115]">
-                      {bestValue(o) != null ? `${fmtMn(bestValue(o))} Mn` : <span className="text-[#c9372c]">NI</span>}
+                      {fmtBest(o) === 'NI' ? <span className="text-[#c9372c]">NI</span> : fmtBest(o)}
                     </span>
                   </div>
                   {(isStale(o) || o.flag) && (

@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 import type { ReactNode } from 'react'
-import { PIPELINE_TREND, bestValue, fmtMn, isStale } from '../data/opportunities'
+import { PIPELINE_TREND, bestValue, fmtMn, isStale, lkrBid } from '../data/opportunities'
 import { useDataScope } from '../data/DataScopeContext'
 
 const AXIS = { fontSize: 11, fill: '#6b7280', fontFamily: 'inherit' }
@@ -99,11 +99,11 @@ export function TeamSplitChart() {
       .reduce((s, o) => s + (o.projected ?? 0), 0),
     Submitted: opportunities
       .filter((o) => o.team === t)
-      .reduce((s, o) => s + (o.bid ?? 0), 0),
+      .reduce((s, o) => s + (lkrBid(o) ?? 0), 0),
   }))
 
   return (
-    <ChartShell title="CICS vs DWS" subtitle="Projected pipeline vs bid price · Mn LKR">
+    <ChartShell title="CICS vs DWS" subtitle="Projected pipeline vs LKR bids · Mn LKR">
       <ResponsiveContainer width="100%" height={200}>
         <BarChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 0 }} barGap={4} barSize={28}>
           <CartesianGrid strokeDasharray="3 3" stroke={GRID} vertical={false} />

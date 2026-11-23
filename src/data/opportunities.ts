@@ -2,16 +2,18 @@
  * VSIS Presales — master data.
  * WEEKLY = latest mail week only.
  * OVERALL = consolidated history + latest week (default for the live dashboard).
- * Values in Mn LKR. null = NI.
+ * Values in Mn LKR unless bidCurrency is USD. null = NI.
  *
- * Projected Pipeline = sum of Winning Price (projected).
- * Bids Dispatched = sum of Bid Price (any stage with a quoted figure).
+ * Projected Pipeline = sum of Winning Price (projected) in Mn LKR.
+ * Bids Dispatched (LKR) = sum of Bid Price where currency is LKR.
+ * Bids Dispatched (USD) = sum of Bid Price where currency is USD.
  */
 
 export type Team = 'CICS' | 'DWS' | 'NI'
 export type Status = 'Assigned' | 'Ongoing' | 'Submitted' | 'Completed' | 'Declined'
 export type Outcome = 'Won' | 'Lost' | null
 export type DataScope = 'overall' | 'weekly'
+export type BidCurrency = 'LKR' | 'USD'
 
 export interface Opportunity {
   id: string
@@ -24,6 +26,8 @@ export interface Opportunity {
   budget: number | null
   projected: number | null
   bid: number | null
+  /** Defaults to LKR when bid is set. */
+  bidCurrency?: BidCurrency
   submissionDate: string | null
   status: Status
   outcome: Outcome
@@ -33,37 +37,69 @@ export interface Opportunity {
   flag?: string
 }
 
-export const REPORT_DATE = new Date('2026-11-15')
-export const WEEKLY_COVERAGE = '09 Nov – 15 Nov 2026'
-export const OVERALL_COVERAGE = '16 Aug – 15 Nov 2026'
+export const REPORT_DATE = new Date('2026-11-22')
+export const WEEKLY_COVERAGE = '16 Nov – 22 Nov 2026'
+export const OVERALL_COVERAGE = '16 Aug – 22 Nov 2026'
 
-/** Latest weekly mail only (09 Nov – 15 Nov 2026) */
+/** Latest weekly mail only (16 Nov – 22 Nov 2026) */
 export const WEEKLY_OPPORTUNITIES: Opportunity[] = [
   {
-    id: 'OP-065', team: 'CICS', customer: 'EDL',
+    id: 'OP-071', team: 'CICS', customer: 'MiniMinds Techsol — Port City',
+    project: 'Supply and Install Passive items',
+    owner: 'Hiruni Amarakoon', sales: 'Rukshan Perera', presalesEngineer: 'Sudeepa Premarathne',
+    budget: null, projected: null, bid: null, submissionDate: null, status: 'Assigned',
+    outcome: null, lowestBid: null, lastReported: '2026-11-22', workDone: 'NI',
+    flag: 'Status reported as NI in weekly mail — shown as Assigned',
+  },
+  {
+    id: 'OP-070', team: 'CICS', customer: 'NSBM Healthcare Limited',
+    project: 'Data Network and ELV Network',
+    owner: 'Hiruni Amarakoon', sales: 'Kaushalya Hettiarachchi', presalesEngineer: null,
+    budget: null, projected: null, bid: null, submissionDate: '2026-10-28', status: 'Submitted',
+    outcome: null, lowestBid: null, lastReported: '2026-11-22',
+    workDone: 'Prepare BOQs and technical specifications for the ELV systems.',
+  },
+  {
+    id: 'OP-069', team: 'CICS', customer: 'NSBM Green University',
+    project: 'Smart Nurse Call System',
+    owner: 'Hiruni Amarakoon', sales: 'Kaushalya Hettiarachchi', presalesEngineer: null,
+    budget: null, projected: null, bid: null, submissionDate: '2026-10-29', status: 'Submitted',
+    outcome: null, lowestBid: null, lastReported: '2026-11-22',
+    workDone: 'Preparing BOQ and specifications.',
+  },
+  {
+    id: 'OP-068', team: 'CICS', customer: 'EDL',
     project: 'Proposed Rooftop Solar Aggregation & Virtual Net Metering Project',
     owner: 'Anuththara Wijebandara', sales: 'Umesh Peiris', presalesEngineer: 'Sudeepa Premarathne',
-    budget: null, projected: null, bid: null, submissionDate: '2026-11-19', status: 'Ongoing',
-    outcome: null, lowestBid: null, lastReported: '2026-11-15',
-    workDone: 'Complete pre-sales works.',
-    flag: 'Status reported as NI in weekly mail — shown as Ongoing pending sales confirmation',
+    budget: null, projected: null, bid: 3.8, bidCurrency: 'USD', submissionDate: '2026-11-19', status: 'Submitted',
+    outcome: null, lowestBid: null, lastReported: '2026-11-22',
+    workDone: 'Complete pre-sales work.',
+  },
+  {
+    id: 'OP-067', team: 'CICS', customer: 'Department of Meteorology',
+    project: 'Procurement of supply, installation, testing, commissioning, and maintenance of upgraded network security, network access control and network monitoring',
+    owner: 'Hiruni Amarakoon', sales: 'Sithara Dissanayake', presalesEngineer: 'Ashen Alwis',
+    budget: 250, projected: null, bid: null, submissionDate: '2026-12-04', status: 'Ongoing',
+    outcome: null, lowestBid: null, lastReported: '2026-11-22', workDone: 'Complete project.',
+  },
+  {
+    id: 'OP-066', team: 'DWS', customer: 'NDB Wealth',
+    project: 'Quotation for Fortinet VM solution',
+    owner: 'Anuththara Wijebandara', sales: 'Oshan Ganewaththa', presalesEngineer: 'Didulani Wasalathilaka',
+    budget: null, projected: null, bid: null, submissionDate: '2026-11-20', status: 'Submitted',
+    outcome: null, lowestBid: null, lastReported: '2026-11-22',
+    workDone: 'Select the VM solution and request for price.',
   },
 ]
 
 /**
  * Prior opportunities still relevant overall.
- * Superseded: OP-064→065 (EDL), OP-060→064 (EDL), OP-053→062 (Ceylon Steel), OP-043→060 (EDL),
- * OP-045→050 (Peradeniya), OP-041→051 (Liberty), OP-035→052 (NSBM), OP-034→049 (NSBM Healthcare),
- * OP-033→055 (Nurse Call), OP-027→056 (Ceylon Steel SG350), OP-018→057 (RIL).
+ * Superseded: OP-065→068 (EDL), OP-063→067 (Meteorology), OP-055→069 (Nurse Call),
+ * OP-049→070 (NSBM Healthcare), OP-064→065 (EDL), OP-060→064 (EDL), OP-053→062 (Ceylon Steel),
+ * OP-043→060 (EDL), OP-045→050 (Peradeniya), OP-041→051 (Liberty), OP-035→052 (NSBM),
+ * OP-034→049 (NSBM Healthcare), OP-033→055 (Nurse Call), OP-027→056 (Ceylon Steel SG350), OP-018→057 (RIL).
  */
 const HISTORICAL_OPPORTUNITIES: Opportunity[] = [
-  {
-    id: 'OP-063', team: 'CICS', customer: 'Department of Meteorology',
-    project: 'Procurement of supply, installation, testing, commissioning, and maintenance of upgraded network security, network access control and network monitoring',
-    owner: 'Hiruni Amarakoon', sales: 'Sithara Dissanayake', presalesEngineer: 'Ashen Alwis',
-    budget: 250, projected: null, bid: null, submissionDate: '2026-11-18', status: 'Ongoing',
-    outcome: null, lowestBid: null, lastReported: '2026-11-08', workDone: 'Complete project.',
-  },
   {
     id: 'OP-062', team: 'DWS', customer: 'Ceylon Steel Corporation Limited',
     project: 'Get price for Cisco Switches — 04 Nos',
@@ -111,14 +147,6 @@ const HISTORICAL_OPPORTUNITIES: Opportunity[] = [
     workDone: 'Get price for Replacement of Cisco SG350-28P 28-port Switch — 04 Nos.',
   },
   {
-    id: 'OP-055', team: 'CICS', customer: 'NSBM Green University',
-    project: 'Smart Nurse Call System',
-    owner: 'Hiruni Amarakoon', sales: 'Kaushalya Hettiarachchi', presalesEngineer: null,
-    budget: null, projected: null, bid: null, submissionDate: null, status: 'Ongoing',
-    outcome: null, lowestBid: null, lastReported: '2026-11-01',
-    workDone: 'Preparing BOQ and specifications.',
-  },
-  {
     id: 'OP-054', team: 'CICS', customer: 'Farmchemie',
     project: 'Storage for Dyvest Group CCTV footage',
     owner: 'Hiruni Amarakoon', sales: 'Kovindu De Seram', presalesEngineer: 'Dexter de Lima',
@@ -148,15 +176,6 @@ const HISTORICAL_OPPORTUNITIES: Opportunity[] = [
     budget: 45.9, projected: null, bid: 22.3, submissionDate: '2026-10-26', status: 'Submitted',
     outcome: null, lowestBid: null, lastReported: '2026-11-01',
     workDone: 'Proposed the solution and costing.',
-  },
-  {
-    id: 'OP-049', team: 'CICS', customer: 'NSBM Healthcare Limited',
-    project: 'Data Network and ELV Network',
-    owner: 'Hiruni Amarakoon', sales: 'Kaushalya Hettiarachchi', presalesEngineer: null,
-    budget: null, projected: null, bid: null, submissionDate: '2026-10-28', status: 'Ongoing',
-    outcome: null, lowestBid: null, lastReported: '2026-11-01',
-    workDone: 'Prepare BOQs and technical specifications for the ELV systems.',
-    flag: 'Submission date (28 Oct) has passed — still Ongoing',
   },
   {
     id: 'OP-048', team: 'DWS', customer: 'Activ8 Asia Pvt Ltd',
@@ -299,6 +318,7 @@ export const PIPELINE_TREND = [
   { week: '26 Oct–1 Nov', value: 1500.28, reported: true },
   { week: '2–8 Nov', value: 0, reported: true },
   { week: '9–15 Nov', value: 0, reported: true },
+  { week: '16–22 Nov', value: 0, reported: true },
 ]
 
 export function opportunitiesFor(scope: DataScope): Opportunity[] {
@@ -309,8 +329,15 @@ export function coverageFor(scope: DataScope): string {
   return scope === 'weekly' ? WEEKLY_COVERAGE : OVERALL_COVERAGE
 }
 
+export const bidIsUsd = (o: Opportunity): boolean =>
+  o.bid != null && (o.bidCurrency ?? 'LKR') === 'USD'
+
+export const lkrBid = (o: Opportunity): number | null =>
+  o.bid != null && !bidIsUsd(o) ? o.bid : null
+
+/** Best LKR-comparable value (excludes USD bids from Mn LKR math). */
 export const bestValue = (o: Opportunity): number | null =>
-  o.bid ?? o.projected ?? o.budget ?? null
+  lkrBid(o) ?? o.projected ?? o.budget ?? null
 
 export const isStale = (o: Opportunity): boolean =>
   o.status !== 'Submitted' &&
@@ -325,6 +352,19 @@ export const fmtMn = (v: number | null): string =>
         minimumFractionDigits: v % 1 ? 2 : 0,
         maximumFractionDigits: 2,
       })
+
+export const fmtBid = (o: Opportunity): string | null => {
+  if (o.bid == null) return null
+  return bidIsUsd(o) ? `$${fmtMn(o.bid)} Mn USD` : `${fmtMn(o.bid)} Mn`
+}
+
+export const fmtBest = (o: Opportunity): string => {
+  if (bidIsUsd(o) && o.bid != null && o.projected == null && o.budget == null) {
+    return `$${fmtMn(o.bid)} Mn USD`
+  }
+  const v = bestValue(o)
+  return v != null ? `${fmtMn(v)} Mn` : 'NI'
+}
 
 export const initials = (name: string): string =>
   name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()
@@ -349,9 +389,9 @@ export function engineerStats(list: Opportunity[]): EngineerStats[] {
       worked: mine.length,
       pending: mine.filter((o) => o.status === 'Assigned' || o.status === 'Ongoing').length,
       submitted: mine.filter((o) => o.status === 'Submitted').length,
-      submittedValue: mine.reduce((s, o) => s + (o.bid ?? 0), 0),
+      submittedValue: mine.reduce((s, o) => s + (lkrBid(o) ?? 0), 0),
       totalValue: mine.reduce((s, o) => s + (bestValue(o) ?? 0), 0),
-      unsized: mine.filter((o) => bestValue(o) == null).length,
+      unsized: mine.filter((o) => bestValue(o) == null && !bidIsUsd(o)).length,
       wonDeals: mine.some((o) => o.outcome != null)
         ? mine.filter((o) => o.outcome === 'Won').length
         : null,
@@ -364,19 +404,21 @@ export function summary(list: Opportunity[]) {
   const submitted = list.filter((o) => o.status === 'Submitted')
   const completed = list.filter((o) => o.status === 'Completed')
   const declined = list.filter((o) => o.status === 'Declined')
-  // Match weekly mail: Projected Pipeline = sum of Winning Price; Bids = sum of Bid Price
+  // Match weekly mail: Projected Pipeline = Winning Price (LKR); Bids LKR/USD kept separate
   const projectedPipeline = list.reduce((s, o) => s + (o.projected ?? 0), 0)
-  const submittedValue = list.reduce((s, o) => s + (o.bid ?? 0), 0)
+  const submittedValue = list.reduce((s, o) => s + (lkrBid(o) ?? 0), 0)
+  const submittedValueUsd = list.reduce((s, o) => s + (bidIsUsd(o) ? (o.bid ?? 0) : 0), 0)
   return {
     pending,
     submitted,
     completed,
     declined,
     stale: list.filter(isStale),
-    unsized: list.filter((o) => bestValue(o) == null),
+    unsized: list.filter((o) => bestValue(o) == null && !bidIsUsd(o)),
     pipelineValue: pending.reduce((s, o) => s + (bestValue(o) ?? 0), 0),
     projectedPipeline,
     submittedValue,
+    submittedValueUsd,
     outcomesTracked: submitted.filter((o) => o.outcome != null).length,
     total: list.length,
   }
