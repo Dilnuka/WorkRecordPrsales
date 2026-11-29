@@ -24,7 +24,7 @@ export default function Insights() {
           label="Risks"
           body={
             scope === 'weekly'
-              ? `No LKR projected sizing this week. EDL submitted at $3.8 Mn USD (19 Nov). Meteorology due 4 Dec (budget 250 Mn). ${s.pending.length} deals still open.`
+              ? `Siyapatha Finance (180 Mn projected) is past its 10 Nov submission date and still Ongoing. Orient Insurance and NDB Wealth firewall quotes went out 23 Nov with no bid value. ${s.pending.length} deals still open.`
               : `${s.stale.length} stale deals need reconfirmation. Concentration risk on large CICS opportunities (EDL / NSBM).`
           }
         />
@@ -44,10 +44,10 @@ export default function Insights() {
       <Card className="p-4">
         <h3 className="text-[13px] font-semibold text-slate-900">Recommended actions</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-[13px] text-slate-600">
-          <li>Record Won / Lost for EDL ($3.8 Mn USD) and the NSBM Healthcare / Nurse Call submissions.</li>
-          <li>Progress Department of Meteorology NAC / monitoring tender (budget 250 Mn) toward 4 Dec.</li>
-          <li>Confirm MiniMinds Port City scope, sizing, and stage (all NI this week).</li>
-          <li>Follow up NDB Wealth Fortinet VM quotation (submitted 20 Nov) for bid value.</li>
+          <li>Confirm the Siyapatha Finance RFP PROMIS202601 deadline (10 Nov has passed) and move the 180 Mn sizing to a bid.</li>
+          <li>Capture bid values for the Orient Insurance and NDB Wealth firewall quotations (submitted 23 Nov).</li>
+          <li>Confirm MiniMinds Port City sales owner, scope, sizing, and stage (NI for a second week).</li>
+          <li>Record Won / Lost for EDL ($3.8 Mn USD) and progress the Meteorology tender (budget 250 Mn) toward 4 Dec.</li>
         </ol>
       </Card>
     </div>
