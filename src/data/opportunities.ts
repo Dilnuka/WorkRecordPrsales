@@ -37,28 +37,62 @@ export interface Opportunity {
   flag?: string
 }
 
-export const REPORT_DATE = new Date('2026-11-29')
-export const WEEKLY_COVERAGE = '23 Nov – 29 Nov 2026'
-export const OVERALL_COVERAGE = '16 Aug – 29 Nov 2026'
+export const REPORT_DATE = new Date('2026-12-06')
+export const WEEKLY_COVERAGE = '30 Nov – 06 Dec 2026'
+export const OVERALL_COVERAGE = '16 Aug – 06 Dec 2026'
 
-/** Latest weekly mail only (23 Nov – 29 Nov 2026) */
+/** Latest weekly mail only (30 Nov – 06 Dec 2026) */
 export const WEEKLY_OPPORTUNITIES: Opportunity[] = [
   {
-    id: 'OP-072', team: 'CICS', customer: 'MiniMinds Techsol — Port City',
+    id: 'OP-076', team: 'CICS', customer: 'MiniMinds Techsol — Port City',
     project: 'Supply and Install Passive items',
     owner: 'Hiruni Amarakoon', sales: null, presalesEngineer: 'Sudeepa Premarathne',
     budget: null, projected: null, bid: null, submissionDate: null, status: 'Assigned',
-    outcome: null, lowestBid: null, lastReported: '2026-11-29', workDone: 'NI',
+    outcome: null, lowestBid: null, lastReported: '2026-12-06', workDone: 'NI',
     flag: 'Status reported as NI in weekly mail — shown as Assigned',
   },
   {
-    id: 'OP-073', team: 'CICS', customer: 'Siyapatha Finance PLC',
+    id: 'OP-077', team: 'CICS', customer: 'Department of Meteorology',
+    project: 'Procurement of supply, installation, testing, commissioning, and maintenance of upgraded network security, network access control and network monitoring',
+    owner: 'Hiruni Amarakoon', sales: 'Sithara Dissanayake', presalesEngineer: 'Ashen Alwis',
+    budget: 250, projected: null, bid: null, submissionDate: '2026-12-11', status: 'Ongoing',
+    outcome: null, lowestBid: null, lastReported: '2026-12-06', workDone: 'Complete project.',
+  },
+  {
+    id: 'OP-078', team: 'CICS', customer: 'Siyapatha Finance PLC',
     project: 'Enterprise Data Lake, Data Warehouse, Analytics & AI Ready Platform (RFP PROMIS202601)',
     owner: 'Dilnuka Liyanage', sales: 'Rukshan Perera', presalesEngineer: 'Theekshana Tharunethu Wanniarachchi',
     budget: null, projected: 180, bid: null, submissionDate: '2026-11-10', status: 'Ongoing',
-    outcome: null, lowestBid: null, lastReported: '2026-11-29',
-    workDone: 'Customer meeting and requirement and clarification gathering.',
+    outcome: null, lowestBid: null, lastReported: '2026-12-06',
+    workDone: 'Matching suitable server and network specs to the on-premises data lake solution and the AWS cloud solution.',
     flag: 'Submission date (10 Nov) has passed — still Ongoing',
+  },
+  {
+    id: 'OP-079', team: 'DWS', customer: 'Rockland',
+    project: 'Head Office Wi-Fi Access Point Replacement',
+    owner: 'Hiruni Amarakoon', sales: 'Nayomi Fernando', presalesEngineer: null,
+    budget: null, projected: null, bid: null, submissionDate: '2026-12-04', status: 'Submitted',
+    outcome: null, lowestBid: null, lastReported: '2026-12-06',
+    workDone: 'Request pricing for 12 APs.',
+  },
+]
+
+/**
+ * Prior opportunities still relevant overall.
+ * Superseded: OP-072→076 (MiniMinds), OP-067→077 (Meteorology), OP-073→078 (Siyapatha),
+ * OP-071→072 (MiniMinds), OP-066→075 (NDB Wealth firewall VM),
+ * OP-065→068 (EDL), OP-063→067 (Meteorology), OP-055→069 (Nurse Call),
+ * OP-049→070 (NSBM Healthcare), OP-064→065 (EDL), OP-060→064 (EDL), OP-053→062 (Ceylon Steel),
+ * OP-043→060 (EDL), OP-045→050 (Peradeniya), OP-041→051 (Liberty), OP-035→052 (NSBM),
+ * OP-034→049 (NSBM Healthcare), OP-033→055 (Nurse Call), OP-027→056 (Ceylon Steel SG350), OP-018→057 (RIL).
+ */
+const HISTORICAL_OPPORTUNITIES: Opportunity[] = [
+  {
+    id: 'OP-075', team: 'DWS', customer: 'NDB Wealth',
+    project: 'Supply of firewall VM',
+    owner: 'Anuththara Wijebandara', sales: 'Oshan Ganewaththa', presalesEngineer: 'Didulani Wasalathilaka',
+    budget: null, projected: null, bid: null, submissionDate: '2026-11-23', status: 'Submitted',
+    outcome: null, lowestBid: null, lastReported: '2026-11-29', workDone: 'Project.',
   },
   {
     id: 'OP-074', team: 'DWS', customer: 'Orient Insurance',
@@ -68,24 +102,6 @@ export const WEEKLY_OPPORTUNITIES: Opportunity[] = [
     outcome: null, lowestBid: null, lastReported: '2026-11-29',
     workDone: 'Requesting price for a Firewall.',
   },
-  {
-    id: 'OP-075', team: 'DWS', customer: 'NDB Wealth',
-    project: 'Supply of firewall VM',
-    owner: 'Anuththara Wijebandara', sales: 'Oshan Ganewaththa', presalesEngineer: 'Didulani Wasalathilaka',
-    budget: null, projected: null, bid: null, submissionDate: '2026-11-23', status: 'Submitted',
-    outcome: null, lowestBid: null, lastReported: '2026-11-29', workDone: 'Project.',
-  },
-]
-
-/**
- * Prior opportunities still relevant overall.
- * Superseded: OP-071→072 (MiniMinds), OP-066→075 (NDB Wealth firewall VM),
- * OP-065→068 (EDL), OP-063→067 (Meteorology), OP-055→069 (Nurse Call),
- * OP-049→070 (NSBM Healthcare), OP-064→065 (EDL), OP-060→064 (EDL), OP-053→062 (Ceylon Steel),
- * OP-043→060 (EDL), OP-045→050 (Peradeniya), OP-041→051 (Liberty), OP-035→052 (NSBM),
- * OP-034→049 (NSBM Healthcare), OP-033→055 (Nurse Call), OP-027→056 (Ceylon Steel SG350), OP-018→057 (RIL).
- */
-const HISTORICAL_OPPORTUNITIES: Opportunity[] = [
   {
     id: 'OP-070', team: 'CICS', customer: 'NSBM Healthcare Limited',
     project: 'Data Network and ELV Network',
@@ -109,13 +125,6 @@ const HISTORICAL_OPPORTUNITIES: Opportunity[] = [
     budget: null, projected: null, bid: 3.8, bidCurrency: 'USD', submissionDate: '2026-11-19', status: 'Submitted',
     outcome: null, lowestBid: null, lastReported: '2026-11-22',
     workDone: 'Complete pre-sales work.',
-  },
-  {
-    id: 'OP-067', team: 'CICS', customer: 'Department of Meteorology',
-    project: 'Procurement of supply, installation, testing, commissioning, and maintenance of upgraded network security, network access control and network monitoring',
-    owner: 'Hiruni Amarakoon', sales: 'Sithara Dissanayake', presalesEngineer: 'Ashen Alwis',
-    budget: 250, projected: null, bid: null, submissionDate: '2026-12-04', status: 'Ongoing',
-    outcome: null, lowestBid: null, lastReported: '2026-11-22', workDone: 'Complete project.',
   },
   {
     id: 'OP-062', team: 'DWS', customer: 'Ceylon Steel Corporation Limited',
@@ -337,6 +346,7 @@ export const PIPELINE_TREND = [
   { week: '9–15 Nov', value: 0, reported: true },
   { week: '16–22 Nov', value: 0, reported: true },
   { week: '23–29 Nov', value: 180, reported: true },
+  { week: '30 Nov–6 Dec', value: 180, reported: true },
 ]
 
 export function opportunitiesFor(scope: DataScope): Opportunity[] {

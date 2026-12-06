@@ -24,7 +24,7 @@ export default function Insights() {
           label="Risks"
           body={
             scope === 'weekly'
-              ? `Siyapatha Finance (180 Mn projected) is past its 10 Nov submission date and still Ongoing. Orient Insurance and NDB Wealth firewall quotes went out 23 Nov with no bid value. ${s.pending.length} deals still open.`
+              ? `Siyapatha Finance (180 Mn projected) is still Ongoing, nearly four weeks past its 10 Nov submission date. Meteorology tender (budget 250 Mn) moved to 11 Dec. Rockland AP pricing went out 4 Dec with no bid value. ${s.pending.length} deals still open.`
               : `${s.stale.length} stale deals need reconfirmation. Concentration risk on large CICS opportunities (EDL / NSBM).`
           }
         />
@@ -44,10 +44,10 @@ export default function Insights() {
       <Card className="p-4">
         <h3 className="text-[13px] font-semibold text-slate-900">Recommended actions</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-[13px] text-slate-600">
-          <li>Confirm the Siyapatha Finance RFP PROMIS202601 deadline (10 Nov has passed) and move the 180 Mn sizing to a bid.</li>
-          <li>Capture bid values for the Orient Insurance and NDB Wealth firewall quotations (submitted 23 Nov).</li>
-          <li>Confirm MiniMinds Port City sales owner, scope, sizing, and stage (NI for a second week).</li>
-          <li>Record Won / Lost for EDL ($3.8 Mn USD) and progress the Meteorology tender (budget 250 Mn) toward 4 Dec.</li>
+          <li>Close out the Department of Meteorology NAC / monitoring tender (budget 250 Mn) for the revised 11 Dec submission.</li>
+          <li>Confirm the Siyapatha Finance RFP PROMIS202601 deadline (10 Nov has passed) and turn the 180 Mn on-prem / AWS sizing into a bid.</li>
+          <li>Capture the bid value for the Rockland 12-AP replacement (submitted 4 Dec) and assign a presales engineer on record.</li>
+          <li>Confirm MiniMinds Port City sales owner, scope, sizing, and stage (NI for a third week).</li>
         </ol>
       </Card>
     </div>
