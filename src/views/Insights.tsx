@@ -24,7 +24,7 @@ export default function Insights() {
           label="Risks"
           body={
             scope === 'weekly'
-              ? `Siyapatha Finance (180 Mn projected) is still Ongoing, nearly four weeks past its 10 Nov submission date. Meteorology tender (budget 250 Mn) moved to 11 Dec. Rockland AP pricing went out 4 Dec with no bid value. ${s.pending.length} deals still open.`
+              ? `Siyapatha Finance bid dispatched at 666.6 Mn against a 1.5 Bn projected sizing — the only deal reported this week, so the pipeline rests on one CICS opportunity. Won / Lost not yet recorded. ${s.pending.length} deals still open this week.`
               : `${s.stale.length} stale deals need reconfirmation. Concentration risk on large CICS opportunities (EDL / NSBM).`
           }
         />
@@ -44,10 +44,10 @@ export default function Insights() {
       <Card className="p-4">
         <h3 className="text-[13px] font-semibold text-slate-900">Recommended actions</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-[13px] text-slate-600">
-          <li>Close out the Department of Meteorology NAC / monitoring tender (budget 250 Mn) for the revised 11 Dec submission.</li>
-          <li>Confirm the Siyapatha Finance RFP PROMIS202601 deadline (10 Nov has passed) and turn the 180 Mn on-prem / AWS sizing into a bid.</li>
-          <li>Capture the bid value for the Rockland 12-AP replacement (submitted 4 Dec) and assign a presales engineer on record.</li>
-          <li>Confirm MiniMinds Port City sales owner, scope, sizing, and stage (NI for a third week).</li>
+          <li>Track the Siyapatha Finance RFP PROMIS202601 evaluation (bid 666.6 Mn vs 1.5 Bn projected) and record Won / Lost.</li>
+          <li>Confirm whether the Department of Meteorology tender (budget 250 Mn) was submitted on 11 Dec and capture its bid value.</li>
+          <li>Capture the bid value for the Rockland 12-AP replacement (submitted 4 Dec).</li>
+          <li>Confirm MiniMinds Port City status — not reported this week after three weeks at NI.</li>
         </ol>
       </Card>
     </div>
